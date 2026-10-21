@@ -3,6 +3,7 @@
 - [Sprint One Goals](#sprint-one-goals)
 - [Sprint Two Goals](#sprint-two-goals)
 - [Sprint Three Goals](#sprint-three-goals)
+- [Sprint Four Goals](#sprint-four-goals)
 - [Future Sprint Goals](#future-sprint-goals)
 
 # Sprint One Goals
@@ -235,15 +236,16 @@ Build on the timing experiments from Sprint Two to evaluate the performance of t
 
 ### Objective
 
-Explore and implement database transactions to ensure atomicity and consistency when executing multiple related operations. Investigate transaction isolation and database recovery to understand how DBMSs handle concurrent operations and system failures.
+Implement and test database transactions using the existing inference request data so that related operations either complete together or are rolled back. Use the project schema to test constraint enforcement, compare transaction isolation levels under concurrent access, and examine how committed changes are recorded for recovery.
 
 ### Acceptance Criteria
 
-- Related SQL operations are grouped into transactions using START TRANSACTION, COMMIT, and ROLLBACK.
-- Transaction atomicity is demonstrated through tests involving both successful and failed operations.
-- Database constraints, including CHECK constraints and assertions where supported, are explored to enforce data integrity.
-- Transaction isolation levels are evaluated to understand their effects on concurrent operations.
-- Database recovery mechanisms are explored and demonstrated using transaction logs.
+- A successful transaction groups related `InferenceRequest` operations using `START TRANSACTION` and `COMMIT`, and the committed changes can be queried afterwards.
+- A failed transaction intentionally violates the existing `check_input_size` constraint, uses `ROLLBACK`, and verifies that the earlier successful operation from the same transaction was also undone.
+- Existing project `CHECK` constraints are inspected and tested. SQL assertions are investigated, with the limitation that MySQL does not support `CREATE ASSERTION` documented.
+- Concurrent transactions are run against the same inference request while testing `READ UNCOMMITTED`, `READ COMMITTED`, `REPEATABLE READ`, and `SERIALIZABLE`. The active isolation level and resulting reads are recorded for comparison.
+- A committed recovery-test transaction is located in the MySQL binary log and the relevant log events are saved as evidence of the recovery mechanism.
+- The complete Goal 1 test sequence can be rerun using `scripts/sprint4_demo.sh`.
 
 ## Goal 2: Implement Database Access Controls and Permissions
 

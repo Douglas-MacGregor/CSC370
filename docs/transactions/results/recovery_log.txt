@@ -1,0 +1,25 @@
+Sprint Four recovery log demo
+database: gpu_test
+binary log: binlog.000020
+start position: 3985803
+end position: 3986586
+
+The committed transaction below is recorded in MySQL's binary log.
+The binary log can be replayed after a backup during point-in-time recovery.
+
++---------------+---------+----------------+-----------+-------------+--------------------------------------------------------------------------------------------------------------------------------------+
+| Log_name      | Pos     | Event_type     | Server_id | End_log_pos | Info                                                                                                                                 |
++---------------+---------+----------------+-----------+-------------+--------------------------------------------------------------------------------------------------------------------------------------+
+| binlog.000020 | 3985803 | Anonymous_Gtid |         1 |     3985882 | SET @@SESSION.GTID_NEXT= 'ANONYMOUS'                                                                                                 |
+| binlog.000020 | 3985882 | Query          |         1 |     3986078 | use `gpu_test`; CREATE TABLE IF NOT EXISTS Sprint4RecoveryDemo(
+    demo_id INT PRIMARY KEY,
+    note VARCHAR(100)
+) /* xid=11688 */ |
+| binlog.000020 | 3986078 | Anonymous_Gtid |         1 |     3986157 | SET @@SESSION.GTID_NEXT= 'ANONYMOUS'                                                                                                 |
+| binlog.000020 | 3986157 | Query          |         1 |     3986236 | BEGIN                                                                                                                                |
+| binlog.000020 | 3986236 | Table_map      |         1 |     3986313 | table_id: 113 (gpu_test.Sprint4RecoveryDemo)                                                                                         |
+| binlog.000020 | 3986313 | Write_rows     |         1 |     3986380 | table_id: 113 flags: STMT_END_F                                                                                                      |
+| binlog.000020 | 3986380 | Table_map      |         1 |     3986457 | table_id: 113 (gpu_test.Sprint4RecoveryDemo)                                                                                         |
+| binlog.000020 | 3986457 | Update_rows    |         1 |     3986555 | table_id: 113 flags: STMT_END_F                                                                                                      |
+| binlog.000020 | 3986555 | Xid            |         1 |     3986586 | COMMIT /* xid=11691 */                                                                                                               |
++---------------+---------+----------------+-----------+-------------+--------------------------------------------------------------------------------------------------------------------------------------+

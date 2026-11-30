@@ -1,5 +1,11 @@
 -- Compare the aggregation query before and after adding a non-primary index
 -- The index is removed at the end so this analysis script can be rerun safely
+
+-- Reference: MySQL 8.4 Reference Manual, Sections 10.8.1 and 15.8.2
+-- https://dev.mysql.com/doc/refman/8.4/en/using-explain.html
+-- EXPLAIN can be used to examine execution plans and determine whether indexes
+-- are considered or selected by the optimizer.
+
 EXPLAIN
 SELECT
     r.region_id,

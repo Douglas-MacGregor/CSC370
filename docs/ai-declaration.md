@@ -103,6 +103,13 @@ competencies.
   reviewed. We ran the queries ourselves and used the actual MySQL output to
   compare the execution plans. The `EXPLAIN` syntax was also checked against
   the official MySQL documentation.
+- For Sprint 4, ChatGPT was used to help verify some MySQL-specific transaction and
+  isolation syntax used in our testing.
+- ChatGPT was also used to convert our existing manual Sprint 4 testing steps
+  into `scripts/sprint4_demo.sh`, and the manual recovery-log test into
+  `scripts/recovery_log_demo.sh`. The SQL tests themselves were already being
+  run manually during development, the scripts were simply used to automate the same steps for
+  repeatable demos and repeated testing.
 
 ## Why This Does Not Undermine Course Competencies
 
@@ -119,6 +126,11 @@ For Sprint 3, AI was also used to help organize our notes and explain the use of
 `EXPLAIN`. We still ran the SQL ourselves, examined the actual MySQL output, and
 compared the execution plans ourselves, so it did not replace our understanding
 or application of the course concepts.
+
+For Sprint 4, we still created and ran the transactions, constraint failures, concurrent isolation tests, 
+and recovery-log checks on our own project database. Note that AI assistance was mainly used for 
+checking MySQL-specific syntax and automating the manual test sequence, rather than replacing 
+the database design or the interpretation of the results.
 
 Our future goals move even more of the project into SQL. Data transformation
 that the Python currently performs (filtering, joins, deduplication, sampling)

@@ -24,6 +24,13 @@ DEFAULT_MAX_METRICS = 2_000
 DEFAULT_MAX_REQUESTS = 1_000
 INSERT_BATCH_SIZE = 1_000
 
+DEMO_USERS = [
+    (1, "admin", "admin@example.com", "admin123"),
+    (2, "analyst", "analyst@example.com", "analyst123"),
+    (3, "operator", "operator@example.com", "operator123"),
+    (4, "readonly", "readonly@example.com", "readonly123"),
+]
+
 REGIONS = [
     (1, "us-west", "United States"),
     (2, "us-east", "United States"),
@@ -192,6 +199,7 @@ def build_rows(
         "hosts": hosts,
         "compatible": compatible,
         "requests": requests,
+        "users": DEMO_USERS,
     }
 
 
@@ -221,6 +229,10 @@ def insert_rows(connection: Any, rows: dict[str, list[tuple[Any, ...]]]) -> None
         (
             "requests",
             "INSERT INTO InferenceRequest (request_id, submitted_at, input_size, status, response_time_ms, region_id, model_id, machine_id) VALUES (%s, %s, %s, %s, %s, %s, %s, %s)",
+        ),
+        (
+            "users",
+            "INSERT INTO Users (role_id, username, email, password) VALUES (%s, %s, %s, %s)",
         ),
     ]
     cursor = connection.cursor()
@@ -264,3 +276,4 @@ def run(args: argparse.Namespace) -> int:
         connection.close()
     print("Inserted: " + ", ".join(f"{key}={len(value)}" for key, value in rows.items()))
     return 0
+

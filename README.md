@@ -79,6 +79,19 @@ database when it already has tables. `--schema-only` creates empty tables,
 for example before running `populate`. The password goes to `mysql` through
 `MYSQL_PWD`, not the command line.
 
+To install the MySQL access roles, run `mysql < sql/roles.sql` after loading
+the schema. The script targets the default `csc370` database and requires an
+account allowed to create roles and grant privileges. It creates `admin`,
+`analyst`, `operator`, and `readonly`; only `admin` receives access to
+`Users` and `AppRole`. Create MySQL login accounts and grant them the
+appropriate role separately, using credentials managed for your environment.
+
+`Users` and `AppRole` are for application authentication and authorization:
+each user references one application role. Backend code should check that
+role when handling requests. MySQL roles control the database account's
+permissions; when the backend connects with one shared MySQL account, these
+database roles do not automatically vary with the logged-in application user.
+
 ### Populate MySQL directly from CSVs (`populate`)
 
 After `csc370 load --fresh --schema-only`, the direct loader can populate the
@@ -96,6 +109,20 @@ servers, 2,000 metrics, and 1,000 inference requests; adjust those limits
 with `--max-servers`, `--max-metrics`, and `--max-requests`. Source request
 statuses are normalized to the schema values; for example, `Completed` is
 stored as `Terminated` and `Waiting` is stored as `Running`.
+
+The population script also inserts one example application user for each
+role:
+
+| Role | Username | Email | Demo password |
+| ---- | -------- | ----- | ------------- |
+| admin | `admin` | `admin@example.com` | `admin123` |
+| analyst | `analyst` | `analyst@example.com` | `analyst123` |
+| operator | `operator` | `operator@example.com` | `operator123` |
+| readonly | `readonly` | `readonly@example.com` | `readonly123` |
+
+These are deliberately plain-text demo credentials for a disposable class
+database only. Do not use this password-storage approach or these accounts in
+a shared, deployed, or production system.
 
 ### Benchmark queries (`benchmark`)
 

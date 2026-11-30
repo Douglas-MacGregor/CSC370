@@ -158,6 +158,6 @@ CREATE TABLE IF NOT EXISTS Users(
     role_id INT NOT NULL,
     username VARCHAR(100) NOT NULL UNIQUE,
     email VARCHAR(100) NOT NULL UNIQUE,
-    password_hash VARCHAR(255) NOT NULL,
+    password VARCHAR(255) NOT NULL,
     FOREIGN KEY (role_id) REFERENCES AppRole(role_id)
 );

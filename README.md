@@ -47,7 +47,7 @@ Run `csc370 --help`, or `csc370 <command> --help`, for every option.
 | Command                                 | What it does                                                                                        |
 | --------------------------------------- | --------------------------------------------------------------------------------------------------- |
 | `csc370 generate [TABLE ...]`           | Regenerate `sql/data-insertion/<table>.sql` from the raw CSVs and templates (all tables by default) |
-| `csc370 load [--fresh] [--schema-only]` | Create the database, apply `sql/schema.sql`, then load the insertion files in foreign-key order     |
+| `csc370 load [--fresh] [--schema-only]` | Create the database, apply the schema and MySQL roles, then optionally load data                |
 | `csc370 populate`                       | Populate MySQL directly from the CSVs with Pandas (alternative to `load`)                           |
 | `csc370 benchmark [--runs N]`           | Time every query in `sql/queries/` and write a CSV                                                  |
 | `csc370 plot [CSV] [--baseline CSV]`    | Plot benchmark timings, optionally against a previous sprint                                        |
@@ -70,20 +70,20 @@ csc370 plot --baseline docs/performance/results/query_timings_baseline.csv
 
 ### Loading the database (`load`)
 
-`load` runs `CREATE DATABASE IF NOT EXISTS`, then sends `sql/schema.sql` and
+`load` runs `CREATE DATABASE IF NOT EXISTS`, then sends `sql/schema.sql`,
 each `sql/data-insertion/<table>.sql` to the `mysql` client in the order
 `region, gpu_type, ai_model, gpu_server, machine_metric, hosts,
-compatible_with, inference_request`, which foreign keys require. Because
-`schema.sql` has no `DROP TABLE`, use `--fresh` to drop and recreate the
-database when it already has tables. `--schema-only` creates empty tables,
+compatible_with, inference_request`, and `sql/roles.sql`. The role script is
+applied last and uses the selected `--database` value. Because `schema.sql`
+has no `DROP TABLE`, use `--fresh` to drop and recreate the database when it
+already has tables. `--schema-only` creates empty tables and applies the roles,
 for example before running `populate`. The password goes to `mysql` through
 `MYSQL_PWD`, not the command line.
 
-To install the MySQL access roles, run `mysql < sql/roles.sql` after loading
-the schema. The script targets the default `csc370` database and requires an
-account allowed to create roles and grant privileges. It creates `admin`,
-`analyst`, `operator`, and `readonly`; only `admin` receives access to
-`Users` and `AppRole`. Create MySQL login accounts and grant them the
+Loading now also applies the MySQL roles. The database account used by
+`csc370 load` must be allowed to create roles and grant privileges. It creates
+`admin`, `analyst`, `operator`, and `readonly`; only `admin` receives access
+to `Users` and `AppRole`. Create MySQL login accounts and grant them the
 appropriate role separately, using credentials managed for your environment.
 
 `Users` and `AppRole` are for application authentication and authorization:

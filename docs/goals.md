@@ -229,94 +229,60 @@ Build on the timing experiments from Sprint Two to evaluate the performance of t
 
 ---
 
-# Future Sprint Goals
+# Sprint Four Goals
 
-## Goal: Expand the Database Dataset
-
-### Objective
-
-Explore the process of loading a larger portion of the project dataset into the database.
-
-### Acceptance Criteria
-
-- A larger subset of the dataset is loaded successfully.
-- Data can be queried after loading.
-- Any issues encountered with larger datasets are documented.
-
-## Goal: Further Explore Database Performance
+## Goal 1: Implement Transactions and Enforce Database Consistency
 
 ### Objective
 
-Investigate how database size and query complexity affect system performance.
+Explore and implement database transactions to ensure atomicity and consistency when executing multiple related operations. Investigate transaction isolation and database recovery to understand how DBMSs handle concurrent operations and system failures.
 
 ### Acceptance Criteria
 
-- Performance of selected queries is measured.
-- Performance issues, if any, are identified and documented.
-- Potential improvements are investigated where appropriate.
-
-## Goal: Improve and Refine the Database
-
-### Objective
-
-Review the database design and implementation based on testing and project needs.
-
-### Acceptance Criteria
-
-- Issues or areas for improvement are identified.
-- Appropriate improvements are implemented where feasible.
-- Changes remain consistent with the project requirements.
-
-## Goal: Implement Transactions and Enforce Database Consistency
-
-### Objective
-
-Explore database transactions to ensure atomicity and consistency when executing multiple related queries. Investigate transaction isolation and database recovery to understand how DBMSs handle concurrency and failures.
-
-### Acceptance Criteria
-
-- Related SQL operations are grouped into transactions using `START TRANSACTION`, `COMMIT`, and `ROLLBACK`.
-- Transactions are tested to demonstrate atomicity when operations succeed or fail.
-- Check constraints and assertions are explored to enforce database consistency.
+- Related SQL operations are grouped into transactions using START TRANSACTION, COMMIT, and ROLLBACK.
+- Transaction atomicity is demonstrated through tests involving both successful and failed operations.
+- Database constraints, including CHECK constraints and assertions where supported, are explored to enforce data integrity.
 - Transaction isolation levels are evaluated to understand their effects on concurrent operations.
-- Database recovery is demonstrated using transaction log files.
+- Database recovery mechanisms are explored and demonstrated using transaction logs.
 
-## Goal: Manage Database Access and Permissions
+## Goal 2: Implement Database Access Controls and Permissions
 
 ### Objective
 
-Implement database access controls to manage which users can access specific data and what operations they are permitted to perform. Explore views as a mechanism for restricting access to underlying tables.
+Implement database access controls to manage which users can access specific data and which operations they are permitted to perform. Explore database roles, privileges, and views as mechanisms for enforcing access restrictions and separating user permissions.
 
 ### Acceptance Criteria
 
 - Database users and roles are created with appropriate privileges.
 - Permissions are granted and revoked using SQL statements.
 - Views are created to expose specific subsets of database information.
-- View privileges are configured to restrict access to underlying data.
-- Insertions and deletions through views are explored.
+- View permissions are configured to restrict access to underlying data.
+- Insertions and deletions through views are explored, including their limitations.
 
-## Goal: Analyze Disk-Based Index Performance
-
-### Objective
-
-Explore how database indexes improve query performance using the external memory model. Analyze B+-tree operations to understand the cost of accessing and modifying disk-resident data.
-
-### Acceptance Criteria
-
-- The external memory I/O model is used to analyze disk-based query operations.
-- Lookup and range query costs are evaluated using B+-tree indexes.
-- B+-tree insertion operations are analyzed in terms of disk I/O.
-- The effects of indexing on query performance are investigated.
-
-## Goal: Analyze and Optimize SQL Query Execution Plans
+## Goal 3: Develop a Graphical User Interface
 
 ### Objective
 
-Investigate how SQL queries are translated into logical and physical execution plans. Explore query optimization techniques to understand how different execution strategies affect performance.
+Develop a graphical user interface that provides an accessible way to interact with the database. The interface should support user authentication, administrative user management, and access to the database's existing functionality.
 
 ### Acceptance Criteria
 
-- Equivalent logical query plans are identified for SQL queries.
-- Physical execution plans are examined to understand how queries are executed.
-- Selection pushdown through joins is evaluated as a query optimization technique.
-- Alternative query plans are compared to understand their performance trade-offs.
+- The application can be built and started using Docker and Docker Compose.
+- A login page is implemented to authenticate users.
+- An administrative interface is implemented to manage application users.
+- A data interface is implemented to view and interact with the database.
+- The application connects to the existing database and uses its underlying functionality.
+
+## Goal 4: Implement System Tables for User and Access Management
+
+### Objective
+
+Extend the existing database schema with system tables to support application users, authentication, and access management. Establish the database structures necessary to integrate application-level user management with the database access controls implemented in Goal 2.
+
+### Acceptance Criteria
+
+- System tables are created to store application user information.
+- User information is stored separately from the existing application data.
+- User roles and their associated permissions are represented in the database.
+- Database operations are implemented to support creating, updating, and deleting application users.
+- The system supports associating authenticated application users with appropriate access permissions.

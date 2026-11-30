@@ -116,6 +116,9 @@ CREATE INDEX idx_inference_response_region
 CREATE INDEX idx_metric_machine_gpu
     ON MachineMetric(machine_id, gpu_utilization);
 
+
+-- Below are the views and tables used to support the application user management system (From D4) 
+
 CREATE OR REPLACE SQL SECURITY DEFINER VIEW RequestSummary AS
 SELECT
     ir.request_id,

@@ -28,17 +28,17 @@ This project will develop an information system for analyzing machine learning w
 2. Install MySQL locally, e.g. `brew install mysql && brew services start mysql`.
 3. Install the project (Python 3.10+). This installs the dependencies from
    `pyproject.toml` and adds the `csc370` command:
-    ```bash
-    python3 -m venv .venv
-    source .venv/bin/activate
-    pip install -e .
-    ```
-    Keep the install editable (`-e`): the commands find `sql/`, `data/` and
-    `docs/` relative to the repository, so they work from any directory.
+   ```bash
+   python3 -m venv .venv
+   source .venv/bin/activate
+   pip install -e .
+   ```
+   Keep the install editable (`-e`): the commands find `sql/`, `data/` and
+   `docs/` relative to the repository, so they work from any directory.
 4. Load the database:
-    ```bash
-    csc370 load --fresh
-    ```
+   ```bash
+   csc370 load --fresh
+   ```
 
 ## The `csc370` Command
 
@@ -113,16 +113,12 @@ stored as `Terminated` and `Waiting` is stored as `Running`.
 The population script also inserts one example application user for each
 role:
 
-| Role | Username | Email | Demo password |
-| ---- | -------- | ----- | ------------- |
-| admin | `admin` | `admin@example.com` | `admin123` |
-| analyst | `analyst` | `analyst@example.com` | `analyst123` |
+| Role     | Username   | Email                  | Demo password |
+| -------- | ---------- | ---------------------- | ------------- |
+| admin    | `admin`    | `admin@example.com`    | `admin123`    |
+| analyst  | `analyst`  | `analyst@example.com`  | `analyst123`  |
 | operator | `operator` | `operator@example.com` | `operator123` |
 | readonly | `readonly` | `readonly@example.com` | `readonly123` |
-
-These are deliberately plain-text demo credentials for a disposable class
-database only. Do not use this password-storage approach or these accounts in
-a shared, deployed, or production system.
 
 ### Benchmark queries (`benchmark`)
 
@@ -172,10 +168,10 @@ The SQL that inserts data is written by hand. Python only fills in the values.
 
 - **Templates** (`sql/data-insertion/templates/<table>.sql`) are hand-written: one
   `INSERT` statement per table, with a `?` placeholder for each value, e.g.
-    ```sql
-    INSERT INTO AIModel (model_id, model_name)
-    VALUES (?, ?);
-    ```
+  ```sql
+  INSERT INTO AIModel (model_id, model_name)
+  VALUES (?, ?);
+  ```
 - **Population scripts** (`src/csc370/generate/<table>.py`) read the raw CSVs in
   `data/raw/` and produce the values for each row, in the same order as the
   template's placeholders. Shared lookups (sampled jobs, model IDs, regions) live in

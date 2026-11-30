@@ -10,6 +10,7 @@ RAW_DIR = DATA_DIR / "raw"
 
 SQL_DIR = ROOT / "sql"
 SCHEMA = SQL_DIR / "schema.sql"
+ROLES = SQL_DIR / "roles.sql"
 QUERIES_DIR = SQL_DIR / "queries"
 INSERTION_DIR = SQL_DIR / "data-insertion"
 TEMPLATES_DIR = INSERTION_DIR / "templates"

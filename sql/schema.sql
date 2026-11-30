@@ -115,3 +115,49 @@ CREATE INDEX idx_inference_response_region
 
 CREATE INDEX idx_metric_machine_gpu
     ON MachineMetric(machine_id, gpu_utilization);
+
+
+-- Below are the views and tables used to support the application user management system (From D4) 
+
+CREATE OR REPLACE SQL SECURITY DEFINER VIEW RequestSummary AS
+SELECT
+    ir.request_id,
+    ir.submitted_at,
+    ir.status,
+    ir.response_time_ms,
+    r.region_name,
+    m.model_name
+FROM InferenceRequest AS ir
+JOIN Region AS r ON r.region_id = ir.region_id
+JOIN AIModel AS m ON m.model_id = ir.model_id;
+
+CREATE OR REPLACE SQL SECURITY DEFINER VIEW ServerSummary AS
+SELECT
+    s.machine_id,
+    s.gpu_capacity,
+    r.region_name,
+    g.gpu_type_name
+FROM GPUServer AS s
+JOIN Region AS r ON r.region_id = s.region_id
+JOIN GPUType AS g ON g.gpu_type_name = s.gpu_type_name;
+
+CREATE TABLE IF NOT EXISTS AppRole(
+    role_id INT PRIMARY KEY,
+    role_name VARCHAR(50) NOT NULL UNIQUE
+);
+
+INSERT INTO AppRole (role_id, role_name) VALUES
+    (1, 'admin'),
+    (2, 'analyst'),
+    (3, 'operator'),
+    (4, 'readonly')
+ON DUPLICATE KEY UPDATE role_name = VALUES(role_name);
+
+CREATE TABLE IF NOT EXISTS Users(
+    user_id INT AUTO_INCREMENT PRIMARY KEY,
+    role_id INT NOT NULL,
+    username VARCHAR(100) NOT NULL UNIQUE,
+    email VARCHAR(100) NOT NULL UNIQUE,
+    password_hash VARCHAR(255) NOT NULL,
+    FOREIGN KEY (role_id) REFERENCES AppRole(role_id)
+);

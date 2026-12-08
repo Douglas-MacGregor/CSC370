@@ -62,3 +62,6 @@ data/processed/
 *.synctex.gz
 *.out
 *.toc
+
+# Node
+node_modules/

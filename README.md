@@ -19,6 +19,7 @@ This project will develop an information system for analyzing machine learning w
 | `docs/`       | Goals, AI declaration and references, with subfolders `design/`, `normalization/`, `constraints/` and `performance/` (see the [index](./docs/README.md)) |
 | `sql/`        | Schema, queries, data-insertion templates and generated insertion files                                                                                  |
 | `src/csc370/` | Python package behind the `csc370` command                                                                                                               |
+| `gui/`        | Web interface (Express + React, TypeScript), run with Docker Compose                                                                                     |
 | `data/raw/`   | Raw Kaggle CSVs (gitignored)                                                                                                                             |
 
 ## Setup
@@ -28,17 +29,54 @@ This project will develop an information system for analyzing machine learning w
 2. Install MySQL locally, e.g. `brew install mysql && brew services start mysql`.
 3. Install the project (Python 3.10+). This installs the dependencies from
    `pyproject.toml` and adds the `csc370` command:
-   ```bash
-   python3 -m venv .venv
-   source .venv/bin/activate
-   pip install -e .
-   ```
-   Keep the install editable (`-e`): the commands find `sql/`, `data/` and
-   `docs/` relative to the repository, so they work from any directory.
+    ```bash
+    python3 -m venv .venv
+    source .venv/bin/activate
+    pip install -e .
+    ```
+    Keep the install editable (`-e`): the commands find `sql/`, `data/` and
+    `docs/` relative to the repository, so they work from any directory.
 4. Load the database:
-   ```bash
-   csc370 load --fresh
-   ```
+    ```bash
+    csc370 load --fresh
+    ```
+
+## Web Interface (GUI)
+
+The GUI and a MySQL server run together with Docker Compose. No local MySQL or
+Python install is needed:
+
+```bash
+docker compose up --build    # then open http://localhost:3000
+docker compose down -v       # stop, and wipe the database volume
+```
+
+On first start the `db` container runs, in order: `sql/schema.sql`, the
+`sql/data-insertion/` files (in foreign-key order), `sql/roles.sql`, and
+`gui/db-init/04_gui_accounts.sh`. That last script creates one MySQL account per
+role (`gui_admin`, `gui_analyst`, `gui_operator`, `gui_readonly`), each granted
+the matching role from `roles.sql`, plus `gui_auth`, which can only read
+`Users` and `AppRole` for logging in. These files only run against an empty
+volume, so use `docker compose down -v` after changing them. MySQL is also
+exposed on port 3307 (`root` / `rootpass`) for inspection.
+
+After a user logs in, every query runs on the MySQL account for that user's
+role, so MySQL enforces the permissions. A query the role isn't granted fails,
+and the GUI shows MySQL's error message as-is. The app seeds one account per
+role on first start, with the demo passwords listed under
+[`populate`](#populate-mysql-directly-from-csvs-populate) (`admin` / `admin123`, etc.).
+
+| Tab                | Source                   | What it does                                 |
+| ------------------ | ------------------------ | -------------------------------------------- |
+| Inference requests | `InferenceRequest` table | Browse, filter by status, change a status    |
+| GPU servers        | `GPUServer` table        | Browse                                       |
+| Request summary    | `RequestSummary` view    | Browse, filter by status                     |
+| Server summary     | `ServerSummary` view     | Browse                                       |
+| Users              | `Users`, `AppRole`       | Create users, change their role, delete them |
+
+For front-end development, run `npm install` and `npm run dev` in `gui/`, with
+the API (`npm run build && npm start`) pointed at a database through `DB_HOST`,
+`DB_PORT` and `GUI_DB_PASSWORD`.
 
 ## The `csc370` Command
 
@@ -168,10 +206,10 @@ The SQL that inserts data is written by hand. Python only fills in the values.
 
 - **Templates** (`sql/data-insertion/templates/<table>.sql`) are hand-written: one
   `INSERT` statement per table, with a `?` placeholder for each value, e.g.
-  ```sql
-  INSERT INTO AIModel (model_id, model_name)
-  VALUES (?, ?);
-  ```
+    ```sql
+    INSERT INTO AIModel (model_id, model_name)
+    VALUES (?, ?);
+    ```
 - **Population scripts** (`src/csc370/generate/<table>.py`) read the raw CSVs in
   `data/raw/` and produce the values for each row, in the same order as the
   template's placeholders. Shared lookups (sampled jobs, model IDs, regions) live in

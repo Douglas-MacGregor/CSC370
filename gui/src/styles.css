@@ -1,0 +1,344 @@
+:root {
+    --bg: #f6f7f9;
+    --surface: #ffffff;
+    --border: #e3e6eb;
+    --text: #1c2330;
+    --muted: #6b7484;
+    --accent: #3b5bdb;
+    --accent-soft: #edf1fd;
+    --danger: #c92a2a;
+    --danger-soft: #fff1f1;
+    --ok: #2b8a3e;
+    font-family:
+        ui-sans-serif,
+        system-ui,
+        -apple-system,
+        'Segoe UI',
+        sans-serif;
+    font-size: 14px;
+    color: var(--text);
+    background: var(--bg);
+}
+* {
+    box-sizing: border-box;
+}
+body {
+    margin: 0;
+}
+code {
+    font-family: ui-monospace, 'SF Mono', Menlo, monospace;
+    font-size: 12.5px;
+}
+button,
+input,
+select {
+    font: inherit;
+}
+button {
+    cursor: pointer;
+    border-radius: 6px;
+    padding: 6px 12px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+}
+button:disabled {
+    opacity: 0.45;
+    cursor: default;
+}
+button.primary {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #fff;
+    font-weight: 600;
+}
+button.ghost {
+    background: transparent;
+}
+button.danger {
+    color: var(--danger);
+    border-color: #f1c4c4;
+    background: var(--surface);
+}
+input,
+select {
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 7px 10px;
+    background: var(--surface);
+}
+input:focus,
+select:focus {
+    outline: 2px solid var(--accent-soft);
+    border-color: var(--accent);
+}
+.muted {
+    color: var(--muted);
+}
+.small {
+    font-size: 12px;
+    margin-top: 6px;
+}
+.spacer {
+    flex: 1;
+}
+.right {
+    text-align: right;
+}
+
+.brand {
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+.brand.big {
+    font-size: 20px;
+}
+.logo {
+    color: var(--accent);
+}
+
+.topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 24px;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+}
+.who {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+.user {
+    font-weight: 600;
+}
+.account {
+    color: var(--muted);
+}
+.role {
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+}
+.role-admin {
+    background: #fff0e6;
+    color: #c2410c;
+}
+.role-analyst {
+    background: var(--accent-soft);
+    color: var(--accent);
+}
+.role-operator {
+    background: #e9f8ee;
+    color: var(--ok);
+}
+.role-readonly {
+    background: #eef0f3;
+    color: #495363;
+}
+
+.tabs {
+    display: flex;
+    gap: 4px;
+    padding: 12px 24px 0;
+    border-bottom: 1px solid var(--border);
+    background: var(--surface);
+}
+.tab {
+    border: none;
+    border-bottom: 2px solid transparent;
+    border-radius: 0;
+    background: none;
+    padding: 8px 14px 10px;
+    text-align: left;
+    display: flex;
+    flex-direction: column;
+    color: var(--muted);
+}
+.tab small {
+    font-size: 11px;
+    opacity: 0.8;
+}
+.tab.active {
+    color: var(--text);
+    border-bottom-color: var(--accent);
+    font-weight: 600;
+}
+main {
+    padding: 20px 24px 60px;
+}
+
+.toolbar {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 12px;
+}
+label.inline {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--muted);
+}
+.sql {
+    margin-bottom: 10px;
+    padding: 8px 12px;
+    background: #f0f2f6;
+    border-radius: 6px;
+    overflow-x: auto;
+    white-space: nowrap;
+}
+
+.table-wrap {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    overflow: auto;
+    max-height: calc(100vh - 260px);
+}
+table {
+    border-collapse: collapse;
+    width: 100%;
+}
+th,
+td {
+    padding: 8px 12px;
+    border-bottom: 1px solid var(--border);
+    text-align: left;
+    white-space: nowrap;
+}
+th {
+    position: sticky;
+    top: 0;
+    background: #fafbfc;
+    font-size: 12px;
+    color: var(--muted);
+    font-weight: 600;
+}
+tbody tr:hover {
+    background: #fafbff;
+}
+td .null {
+    color: var(--muted);
+    font-style: italic;
+}
+.pill,
+select.status {
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 600;
+}
+select.status {
+    border: 1px solid transparent;
+}
+.status-Failed {
+    background: var(--danger-soft);
+    color: var(--danger);
+}
+.status-Running {
+    background: var(--accent-soft);
+    color: var(--accent);
+}
+.status-Terminated {
+    background: #eef0f3;
+    color: #495363;
+}
+
+.denied {
+    border: 1px solid #f1c4c4;
+    background: var(--danger-soft);
+    border-radius: 8px;
+    padding: 16px 18px;
+    margin: 8px 0;
+}
+.denied.other {
+    border-color: var(--border);
+    background: var(--surface);
+}
+.denied-title {
+    font-weight: 700;
+    color: var(--danger);
+    margin-bottom: 6px;
+}
+.denied.other .denied-title {
+    color: var(--text);
+}
+
+.card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 20px;
+}
+.login-page {
+    min-height: 100vh;
+    display: grid;
+    place-items: center;
+}
+.login {
+    width: 340px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+.login p {
+    margin: -6px 0 4px;
+}
+.login label {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-weight: 600;
+    font-size: 13px;
+}
+.error-inline {
+    color: var(--danger);
+    background: var(--danger-soft);
+    padding: 8px 10px;
+    border-radius: 6px;
+}
+
+.users {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+.create {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    padding: 14px 16px;
+}
+.create h3 {
+    margin: 0 8px 0 0;
+    font-size: 14px;
+}
+
+.toasts {
+    position: fixed;
+    right: 20px;
+    bottom: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    max-width: 480px;
+}
+.toast {
+    padding: 10px 14px;
+    border-radius: 8px;
+    color: #fff;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.15);
+}
+.toast.ok {
+    background: var(--ok);
+}
+.toast.error {
+    background: var(--danger);
+}

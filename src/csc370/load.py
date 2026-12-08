@@ -11,7 +11,7 @@ from pathlib import Path
 
 from .db import add_mysql_args
 from .generate import TABLES
-from .paths import INSERTION_DIR, SCHEMA
+from .paths import INSERTION_DIR, ROLES, SCHEMA
 
 
 def add_arguments(parser: argparse.ArgumentParser) -> None:
@@ -27,7 +27,7 @@ def add_arguments(parser: argparse.ArgumentParser) -> None:
 
 
 def _mysql(args: argparse.Namespace, database: str | None, sql_file: Path | None = None,
-           execute: str | None = None) -> None:
+           execute: str | None = None, sql_text: str | None = None) -> None:
     cmd = ["mysql", f"--host={args.host}", f"--port={args.port}", f"--user={args.user}"]
     if database:
         cmd.append(database)
@@ -38,7 +38,14 @@ def _mysql(args: argparse.Namespace, database: str | None, sql_file: Path | None
         env["MYSQL_PWD"] = args.password  # keep the password out of the process list
     stdin = sql_file.open("rb") if sql_file else None
     try:
-        subprocess.run(cmd, stdin=stdin, env=env, check=True)
+        subprocess.run(
+            cmd,
+            stdin=stdin,
+            input=sql_text,
+            text=sql_text is not None,
+            env=env,
+            check=True,
+        )
     finally:
         if stdin:
             stdin.close()
@@ -65,10 +72,14 @@ def run(args: argparse.Namespace) -> int:
                 path = INSERTION_DIR / f"{table}.sql"
                 print(f"loading {table}...")
                 _mysql(args, db, path)
+        print(f"applying {ROLES.relative_to(ROLES.parents[1])}...")
+        roles_sql = ROLES.read_text().replace("csc370", db)
+        _mysql(args, None, sql_text=roles_sql)
     except subprocess.CalledProcessError as error:
         raise SystemExit(
             f"error: mysql exited with status {error.returncode}"
-            " (if the tables already exist, rerun with --fresh)"
+            " (check database privileges; roles require CREATE ROLE and GRANT; "
+            "if tables already exist, rerun with --fresh)"
         ) from error
     print("done")
     return 0

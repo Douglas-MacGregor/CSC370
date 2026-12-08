@@ -1,0 +1,49 @@
+# Starts MySQL (loaded with our schema, data and roles) and the GUI.
+#   docker compose up --build      -> http://localhost:3000
+#   docker compose down -v         -> stop and wipe the database volume
+# The init files below only run when the db-data volume is empty.
+services:
+  db:
+    image: mysql:8.4
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:-rootpass}
+      MYSQL_DATABASE: csc370
+      GUI_DB_PASSWORD: ${GUI_DB_PASSWORD:-gui-pass}
+    ports:
+      - "3307:3306"
+    volumes:
+      - db-data:/var/lib/mysql
+      - ./sql/schema.sql:/docker-entrypoint-initdb.d/01_schema.sql:ro
+      - ./sql/data-insertion/region.sql:/docker-entrypoint-initdb.d/02a_region.sql:ro
+      - ./sql/data-insertion/gpu_type.sql:/docker-entrypoint-initdb.d/02b_gpu_type.sql:ro
+      - ./sql/data-insertion/ai_model.sql:/docker-entrypoint-initdb.d/02c_ai_model.sql:ro
+      - ./sql/data-insertion/gpu_server.sql:/docker-entrypoint-initdb.d/02d_gpu_server.sql:ro
+      - ./sql/data-insertion/machine_metric.sql:/docker-entrypoint-initdb.d/02e_machine_metric.sql:ro
+      - ./sql/data-insertion/hosts.sql:/docker-entrypoint-initdb.d/02f_hosts.sql:ro
+      - ./sql/data-insertion/compatible_with.sql:/docker-entrypoint-initdb.d/02g_compatible_with.sql:ro
+      - ./sql/data-insertion/inference_request.sql:/docker-entrypoint-initdb.d/02h_inference_request.sql:ro
+      - ./sql/roles.sql:/docker-entrypoint-initdb.d/03_roles.sql:ro
+      - ./gui/db-init/04_gui_accounts.sh:/docker-entrypoint-initdb.d/04_gui_accounts.sh:ro
+    healthcheck:
+      # TCP check: networking stays off until the init scripts finish
+      test: ["CMD-SHELL", "mysql -h 127.0.0.1 -uroot -p\"$$MYSQL_ROOT_PASSWORD\" -e 'SELECT 1' >/dev/null 2>&1"]
+      interval: 3s
+      retries: 100
+      start_period: 180s
+
+  app:
+    build: ./gui
+    restart: unless-stopped
+    environment:
+      DB_HOST: db
+      DB_NAME: csc370
+      GUI_DB_PASSWORD: ${GUI_DB_PASSWORD:-gui-pass}
+      SESSION_SECRET: ${SESSION_SECRET:-change-me}
+    ports:
+      - "3000:3000"
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  db-data:

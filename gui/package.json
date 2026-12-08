@@ -1,0 +1,30 @@
+{
+    "name": "csc370-gui",
+    "version": "1.0.0",
+    "scripts": {
+        "dev": "vite",
+        "build": "vite build && tsc -p server/tsconfig.json",
+        "start": "node dist/server/index.js",
+        "typecheck": "tsc -p tsconfig.json --noEmit && tsc -p server/tsconfig.json --noEmit"
+    },
+    "type": "module",
+    "dependencies": {
+        "bcryptjs": "^3.0.3",
+        "cookie-session": "^2.1.1",
+        "express": "^5.3.0",
+        "mysql2": "^3.26.1"
+    },
+    "devDependencies": {
+        "@types/cookie-session": "^2.0.49",
+        "@types/express": "^5.0.6",
+        "@types/node": "^26.6.11",
+        "@types/react": "^19.3.3",
+        "@types/react-dom": "^19.3.0",
+        "@vitejs/plugin-react": "^6.3.1",
+        "react": "^19.3.1",
+        "react-dom": "^19.3.1",
+        "typescript": "^7.0.2",
+        "vite": "^8.4.1"
+    },
+    "private": true
+}

@@ -83,6 +83,15 @@ competencies.
   `csc370 load` only sends our existing `schema.sql` and insertion files to the
   `mysql` client. Claude wrote and changed no schema, query or template SQL.
 
+- For the Sprint 4 GUI goal, at our request, Claude built the web interface in
+  `gui/` (Express and React in TypeScript), `docker-compose.yml`, and
+  `gui/db-init/04_gui_accounts.sh`. This DOES NOT include the application-level SQL the
+  GUI sends: paginated `SELECT`s over our existing tables and views, the status
+  `UPDATE`, and `INSERT`/`UPDATE`/`DELETE` on `Users`, plus the script that
+  creates one MySQL login per role and grants it the matching role from our
+  `roles.sql`. The schema, the `Users`/`AppRole` tables, the roles, their
+  grants and the views were also ours. Claude did not change them.
+
 ### ChatGPT (GPT-5.6 Sol)
 
 - Used to review and verify our work, not to design the database. After we
@@ -127,9 +136,9 @@ For Sprint 3, AI was also used to help organize our notes and explain the use of
 compared the execution plans ourselves, so it did not replace our understanding
 or application of the course concepts.
 
-For Sprint 4, we still created and ran the transactions, constraint failures, concurrent isolation tests, 
-and recovery-log checks on our own project database. Note that AI assistance was mainly used for 
-checking MySQL-specific syntax and automating the manual test sequence, rather than replacing 
+For Sprint 4, we still created and ran the transactions, constraint failures, concurrent isolation tests,
+and recovery-log checks on our own project database. Note that AI assistance was mainly used for
+checking MySQL-specific syntax and automating the manual test sequence, rather than replacing
 the database design or the interpretation of the results.
 
 Our future goals move even more of the project into SQL. Data transformation
